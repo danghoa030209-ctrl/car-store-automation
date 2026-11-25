@@ -1,0 +1,16 @@
+# Sao chép file này thành mail.properties rồi điền thông tin SMTP thật.
+# Với Gmail, dùng App Password 16 ký tự, không dùng mật khẩu Gmail thông thường.
+mail.smtp.host=smtp.gmail.com
+mail.smtp.port=587
+mail.smtp.auth=true
+mail.smtp.starttls.enable=true
+mail.smtp.ssl.enable=false
+mail.username=your-email@gmail.com
+mail.password=your-app-password
+mail.from=your-email@gmail.com
+mail.from.name=Car Store
+
+# Địa chỉ gốc của ứng dụng. Khi chạy online, thay bằng tên miền thật.
+# Nếu ứng dụng nằm ở tên miền gốc: https://example.com
+# Nếu vẫn có context path: https://example.com/car-store
+app.base-url=http://localhost:8080/car-store

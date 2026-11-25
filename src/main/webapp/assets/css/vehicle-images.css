@@ -1,0 +1,70 @@
+.car-image img,
+.detail-image img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.car-image,
+.detail-image {
+    overflow: hidden;
+}
+
+.image-fallback {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    place-items: center;
+    font-size: 5rem;
+    background: linear-gradient(135deg, #e8eef6, #d7e0ec);
+}
+
+.image-fallback.show {
+    display: grid;
+}
+
+.car-image > span,
+.car-image > small,
+.detail-image > span {
+    z-index: 2;
+}
+
+.description {
+    margin: 22px 0;
+    padding: 18px;
+    border-left: 3px solid #dc2626;
+    background: #f8fafc;
+}
+
+.description h3 {
+    margin: 0 0 8px;
+}
+
+.description p {
+    margin: 0;
+    color: #5f6c7d;
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+.card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.card-actions button {
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 7px;
+    color: #fff;
+    background: #172033;
+    cursor: pointer;
+    font-weight: 700;
+}

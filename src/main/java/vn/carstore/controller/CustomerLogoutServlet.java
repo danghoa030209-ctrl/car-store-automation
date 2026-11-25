@@ -1,0 +1,2 @@
+package vn.carstore.controller;import jakarta.servlet.annotation.WebServlet;import jakarta.servlet.http.*;import java.io.*;
+@WebServlet("/logout") public class CustomerLogoutServlet extends HttpServlet{protected void doPost(HttpServletRequest req,HttpServletResponse resp)throws IOException{if(req.getSession(false)!=null)req.getSession(false).invalidate();resp.sendRedirect(req.getContextPath()+"/home");}}

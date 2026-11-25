@@ -1,0 +1,106 @@
+.pit-chat{--pit-red:#ef2b2d;--pit-dark:#0b1220;position:fixed;right:24px;bottom:22px;z-index:9999;display:grid;justify-items:end;gap:8px;font-family:Inter,Arial,sans-serif}
+.pit-chat *{box-sizing:border-box}
+.pit-chat__launcher{position:relative;display:flex;align-items:center;gap:11px;min-width:178px;padding:10px 15px 10px 10px;border:0;border-radius:18px;background:linear-gradient(135deg,#111b2e,#060a12);color:#fff;box-shadow:0 16px 40px #07101f55;cursor:pointer;transition:transform .25s,box-shadow .25s;overflow:visible}
+.pit-chat__launcher:hover{transform:translateY(-3px);box-shadow:0 20px 48px #07101f70}
+.pit-chat__launcher>b,.pit-chat__avatar{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:linear-gradient(145deg,#ff4141,#c70610);font-size:14px;transform:skew(-5deg);box-shadow:inset 0 0 0 1px #ffffff38}
+.pit-chat__launcher-copy{display:grid;text-align:left;line-height:1.15}
+.pit-chat__launcher-copy strong{font-size:14px;letter-spacing:.02em}
+.pit-chat__launcher-copy small{margin-top:4px;color:#aeb9cb;font-size:11px;font-weight:500}
+.pit-chat__pulse{position:absolute;left:41px;top:7px;width:10px;height:10px;border:2px solid #fff;border-radius:50%;background:#25d366;z-index:2;box-shadow:0 0 0 0 #25d36680;animation:pitPulse 1.8s infinite}
+.pit-chat__contacts{display:flex;align-items:stretch;justify-content:flex-end;gap:7px}
+.pit-chat__contact{display:flex;align-items:center;gap:7px;min-height:43px;padding:6px 9px;border:1px solid #ffffff1f;border-radius:13px;color:#fff;text-decoration:none;background:linear-gradient(135deg,#111b2e,#070b13);box-shadow:0 10px 26px #07101f3b;transition:transform .2s ease,box-shadow .2s ease}
+.pit-chat__contact>b{display:grid;place-items:center;flex:0 0 29px;width:29px;height:29px;border-radius:9px;color:#fff;font-size:13px;font-style:normal}
+.pit-chat__contact>span{display:grid;gap:1px;line-height:1.05;text-align:left}
+.pit-chat__contact small{color:#aeb9cb;font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.pit-chat__contact strong{font-size:10px;white-space:nowrap}
+.pit-chat__contact--zalo>b{background:linear-gradient(145deg,#1689f8,#0868d7)}
+.pit-chat__contact--phone>b{background:linear-gradient(145deg,#35d477,#13964e)}
+.pit-chat__contact:hover{transform:translateY(-2px);box-shadow:0 14px 30px #07101f55}
+.pit-chat__contact--phone{transform-origin:80% 50%;animation:pitPhoneRing 4.2s ease-in-out infinite}
+.pit-chat__contact--phone:hover{animation-play-state:paused;transform:translateY(-2px)}
+.pit-chat__panel{position:absolute;right:0;bottom:100%;margin-bottom:10px;width:min(382px,calc(100vw - 24px));height:min(610px,calc(100vh - 175px));display:flex;flex-direction:column;border:1px solid #dce2ea;border-radius:22px;background:#f5f7fa;box-shadow:0 28px 80px #08101f4d;opacity:0;visibility:hidden;transform:translateY(18px) scale(.96);transform-origin:bottom right;transition:.24s ease;overflow:hidden}
+.pit-chat.is-open .pit-chat__panel{opacity:1;visibility:visible;transform:none}
+.pit-chat.is-open .pit-chat__launcher{transform:scale(.96)}
+.pit-chat__panel header{display:flex;align-items:center;gap:11px;padding:15px 16px;background:linear-gradient(120deg,#101a2c,#070b13);color:#fff;position:relative}
+.pit-chat__panel header:after{content:"";position:absolute;right:50px;top:0;width:90px;height:100%;background:repeating-linear-gradient(135deg,#fff0 0 8px,#ffffff0b 8px 10px)}
+.pit-chat__avatar{width:40px;height:40px;flex:none}
+.pit-chat__panel header>div:nth-child(2){display:grid;gap:4px;z-index:1}
+.pit-chat__panel header strong{font-size:13px;letter-spacing:.12em}
+.pit-chat__panel header small{font-size:10px;color:#b7c1d0}
+.pit-chat__panel header small i{display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:#25d366}
+.pit-chat__close{margin-left:auto;border:0;background:transparent;color:#fff;font-size:27px;line-height:1;cursor:pointer;z-index:2}
+.pit-chat__track{display:flex;align-items:center;gap:7px;padding:7px 17px;background:#e9272e;color:#fff;font-size:8px;font-weight:900;letter-spacing:.14em}
+.pit-chat__track i{height:1px;flex:1;background:#ffffff66}
+.pit-chat__messages{flex:1;padding:17px;overflow-y:auto;scrollbar-width:thin;display:flex;flex-direction:column;gap:10px;background-image:linear-gradient(135deg,#0c152405 25%,transparent 25%),linear-gradient(315deg,#0c152405 25%,transparent 25%);background-size:22px 22px}
+.pit-chat__message{max-width:88%;padding:11px 13px;border-radius:15px;font-size:13px;line-height:1.52;animation:pitMessage .25s ease both}
+.pit-chat__message.bot{align-self:flex-start;border:1px solid #e1e6ec;border-bottom-left-radius:4px;background:#fff;color:#1d2939;box-shadow:0 5px 16px #14213a0a}
+.pit-chat__message.user{align-self:flex-end;border-bottom-right-radius:4px;background:linear-gradient(135deg,#e9272e,#bd0812);color:#fff}
+.pit-chat__message.loading{color:#7c8798;font-style:italic}
+.pit-chat__quick{display:flex;flex-wrap:wrap;gap:6px}
+.pit-chat__quick button{padding:8px 10px;border:1px solid #d7dde6;border-radius:20px;background:#fff;color:#26344a;font-size:11px;font-weight:700;cursor:pointer;transition:.2s}
+.pit-chat__quick button:hover{border-color:var(--pit-red);color:var(--pit-red);transform:translateY(-1px)}
+.pit-chat__message.cars{max-width:94%;padding:7px}
+.pit-chat__message.sources{max-width:94%;padding:9px}
+.pit-chat__sources{display:grid;gap:6px}
+.pit-chat__sources>strong{font-size:10px;color:#667085;text-transform:uppercase;letter-spacing:.08em}
+.pit-chat__sources a{display:block;padding:7px 9px;border-radius:8px;background:#f3f5f8;color:#bf1018;text-decoration:none;font-size:11px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pit-chat__sources a:hover{text-decoration:underline;background:#eceff4}
+.pit-chat__cars{display:grid;gap:6px}
+.pit-chat__cars a{display:grid;gap:3px;padding:10px;border-radius:10px;background:#f5f7fa;color:#111827;text-decoration:none;border-left:3px solid var(--pit-red);transition:.2s}
+.pit-chat__cars a:hover{background:#edf0f5;transform:translateX(2px)}
+.pit-chat__cars a span{font-size:9px;color:#667085;text-transform:uppercase;letter-spacing:.05em}
+.pit-chat__cars a span b{display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:#27ae60}
+.pit-chat__cars a strong{font-size:13px}
+.pit-chat__cars a small{font-size:11px;color:#db151e;font-weight:800}
+.pit-chat__form{display:flex;gap:8px;padding:12px 13px 6px;border-top:1px solid #e1e5eb;background:#fff}
+.pit-chat__form input{min-width:0;flex:1;height:42px;padding:0 13px;border:1px solid #d9dee7;border-radius:12px;background:#f8fafc;font:inherit;font-size:13px;outline:0}
+.pit-chat__form input:focus{border-color:var(--pit-red);box-shadow:0 0 0 3px #ef2b2d14}
+.pit-chat__form button{width:42px;height:42px;border:0;border-radius:12px;background:var(--pit-red);color:#fff;font-size:17px;cursor:pointer;transition:.2s}
+.pit-chat__form button:hover{background:#c90f17;transform:translateX(2px)}
+.pit-chat__note{margin:0;padding:4px 14px 10px;background:#fff;color:#98a2b3;text-align:center;font-size:9px}
+@keyframes pitPulse{70%{box-shadow:0 0 0 8px #25d36600}}
+@keyframes pitMessage{from{opacity:0;transform:translateY(7px)}}
+@keyframes pitPhoneRing{0%,70%,100%{transform:rotate(0)}72%{transform:rotate(3deg)}74%{transform:rotate(-4deg)}76%{transform:rotate(4deg)}78%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}82%{transform:rotate(0)}}
+@media(max-width:600px){.pit-chat{right:12px;bottom:12px}.pit-chat__launcher{min-width:0;padding:9px}.pit-chat__launcher-copy{display:none}.pit-chat__contacts{gap:5px}.pit-chat__contact{padding:6px}.pit-chat__contact>span{display:none}.pit-chat__panel{right:0;width:calc(100vw - 24px);height:min(590px,calc(100vh - 150px))}}
+@media(prefers-reduced-motion:reduce){.pit-chat *{animation:none!important;transition:none!important}}
+@media print{.pit-chat,.pit-chat *{display:none!important;visibility:hidden!important}}
+
+/* High-visibility racing cursor, rendered as one GPU-composited layer. */
+.race-cursor-glow{
+  position:fixed;
+  z-index:40;
+  top:0;
+  left:0;
+  width:360px;
+  height:360px;
+  border-radius:50%;
+  pointer-events:none;
+  opacity:0;
+  background:radial-gradient(circle,rgba(184,255,32,.07) 0 3%,rgba(237,28,36,.12) 8%,rgba(237,28,36,.065) 27%,rgba(237,28,36,.022) 45%,transparent 68%);
+  transition:opacity .22s ease,background .22s ease;
+  will-change:transform;
+  contain:layout paint;
+}
+.race-cursor-glow.is-visible{opacity:.62}
+.race-cursor-glow.is-visible.is-hot{
+  opacity:.9;
+  background:radial-gradient(circle,rgba(184,255,32,.1) 0 4%,rgba(237,28,36,.18) 10%,rgba(237,28,36,.085) 30%,rgba(237,28,36,.025) 48%,transparent 68%);
+}
+.race-cursor-glow::before{
+  content:"";
+  position:absolute;
+  top:50%;
+  left:50%;
+  width:72px;
+  height:72px;
+  border:1px solid rgba(184,255,32,.14);
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(184,255,32,.06),rgba(237,28,36,.04) 38%,transparent 68%);
+  box-shadow:0 0 22px rgba(237,28,36,.08);
+  transform:translate(-50%,-50%);
+}
+.race-cursor-glow::after{
+  display:none;
+}
+@media(max-width:700px),(pointer:coarse){.race-cursor-glow{display:none!important}}
+@media(prefers-reduced-motion:reduce){.race-cursor-glow{display:none!important}}

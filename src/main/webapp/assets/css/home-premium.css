@@ -1,0 +1,148 @@
+.hero.cinematic-hero{min-height:700px;display:flex;align-items:center;padding:88px clamp(28px,7vw,110px);background-image:linear-gradient(90deg,rgba(0,0,0,.98) 0%,rgba(4,5,7,.87) 39%,rgba(4,5,7,.23) 68%,rgba(4,5,7,.04) 100%),url("../images/pit-stop-hero-v1.png");background-size:cover;background-position:center right}
+.cinematic-hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 88px,rgba(255,255,255,.025) 89px 91px);pointer-events:none}.cinematic-hero::after{content:"RACING DIVISION";position:absolute;right:-30px;bottom:8px;color:rgba(255,255,255,.045);font-size:clamp(4rem,10vw,10rem);font-weight:1000;font-style:italic;letter-spacing:-.07em}
+.cinematic-hero .hero-copy{position:relative;z-index:2;width:min(660px,52%)}.cinematic-hero .eyebrow{color:#b8ff20}.cinematic-hero h1{margin:13px 0 24px;font-size:clamp(3.6rem,6vw,6.5rem);font-style:italic;line-height:.87;text-transform:uppercase;letter-spacing:-.07em}.cinematic-hero h1 em{color:#ed1c24;background:none;-webkit-text-fill-color:#ed1c24}.cinematic-hero p{max-width:590px;color:#c8cbd0}.cinematic-hero .hero-trust{margin-top:43px;color:#969ba4}.cinematic-hero .hero-trust strong{color:#b8ff20}
+.hero-badge{width:max-content;display:flex;align-items:center;gap:9px;margin-bottom:25px;padding:8px 12px;border:1px solid rgba(237,28,36,.55);color:#fff;background:rgba(237,28,36,.12);font-size:.62rem;font-weight:1000;letter-spacing:.18em;transform:skewX(-8deg)}.hero-badge span{width:7px;height:7px;background:#b8ff20;box-shadow:0 0 15px #b8ff20}.hero-actions .primary{position:relative;overflow:hidden;padding:15px 24px;transform:skewX(-8deg);text-transform:uppercase}.hero-actions .primary:hover{transform:skewX(-8deg) translateY(-3px)}.hero-actions .primary::after{content:"";position:absolute;top:0;bottom:0;left:-50%;width:24%;background:rgba(255,255,255,.25);transform:skewX(-20deg);animation:pitShine 3.5s infinite}
+.luxury-strip{gap:clamp(18px,3vw,44px);color:#fff;background:#ed1c24;font-style:italic}.luxury-strip::before,.luxury-strip::after{content:"";width:60px;height:28px;background:conic-gradient(#111 25%,#fff 0 50%,#111 0 75%,#fff 0) 0/20px 20px}.luxury-strip i{display:block;flex:0 0 6px;height:6px;background:#b8ff20}
+.showroom-experience{width:min(1320px,calc(100% - 48px));margin:96px auto 34px}.experience-intro{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:38px}.experience-intro h2{max-width:850px;margin:8px 0 0;font-size:clamp(2.5rem,4.8vw,4.8rem);font-style:italic;line-height:.95;text-transform:uppercase;letter-spacing:-.06em}.experience-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;min-height:370px;gap:4px;background:#ed1c24}.experience-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:34px;overflow:hidden;transition:transform .3s ease,filter .3s ease}.experience-card:hover{z-index:2;transform:translateY(-10px);filter:brightness(1.08)}.experience-card>span{align-self:flex-end;font-size:5rem;font-style:italic;font-weight:1000;opacity:.13}.experience-card small{color:#b8ff20;font-size:.64rem;font-weight:1000;letter-spacing:.2em}.experience-card h3{max-width:310px;margin:10px 0;font-size:1.85rem;font-style:italic;line-height:1.04;text-transform:uppercase;letter-spacing:-.04em}.experience-card p{max-width:330px;margin:0;line-height:1.65;opacity:.72}.experience-card.dark{color:#fff;background:#08090b}.experience-card.gold{color:#fff;background:#ed1c24}.experience-card.gold small{color:#fff}.experience-card.light{color:#111;border:0;background:#f1f1ee}.experience-card.light small{color:#d3131a}
+@keyframes pitShine{0%,70%{left:-50%}100%{left:140%}}
+@media(max-width:850px){.hero.cinematic-hero{min-height:760px;align-items:flex-end;padding:72px 24px;background-image:linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.98) 62%),url("../images/pit-stop-hero-v1.png");background-position:66% center}.cinematic-hero .hero-copy{width:100%}.cinematic-hero h1{font-size:clamp(3.5rem,15vw,5.4rem)}.showroom-experience{width:min(100% - 30px,1320px);margin:65px auto 20px}.experience-intro{display:block}.experience-grid{grid-template-columns:1fr}.experience-card{min-height:285px}}
+
+/* Animated 01 / 02 / 03 pit-stop sequence. */
+.experience-card::before{
+    content:"";
+    position:absolute;
+    z-index:0;
+    top:-25%;
+    bottom:-25%;
+    left:-55%;
+    width:34%;
+    opacity:0;
+    background:linear-gradient(105deg,transparent,rgba(255,255,255,.26),transparent);
+    transform:skewX(-16deg);
+    animation:experienceSweep 6s ease-in-out infinite;
+    pointer-events:none;
+}
+.experience-card:nth-child(2)::before{animation-delay:2s}
+.experience-card:nth-child(3)::before{animation-delay:4s}
+.experience-card>span,.experience-card>div{position:relative;z-index:1}
+.experience-card>span{opacity:.26;animation:experienceNumberGlow 3.2s ease-in-out infinite}
+.experience-card:nth-child(2)>span{animation-delay:.45s}
+.experience-card:nth-child(3)>span{animation-delay:.9s}
+.experience-card.dark>span{color:#b8ff20;text-shadow:0 0 24px rgba(184,255,32,.35)}
+.experience-card.gold>span{color:#fff;text-shadow:0 0 24px rgba(255,255,255,.34)}
+.experience-card.light>span{color:#ed1c24;text-shadow:0 0 22px rgba(237,28,36,.3)}
+@keyframes experienceSweep{0%,12%{left:-55%;opacity:0}22%{opacity:.85}42%{left:125%;opacity:0}100%{left:125%;opacity:0}}
+@keyframes experienceNumberGlow{0%,100%{opacity:.2;transform:translateY(0) scale(.98)}50%{opacity:.78;transform:translateY(-7px) scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.hero-actions .primary::after{animation:none}}
+
+/* Lightweight moving pit-lane background. Transform-only animations keep scrolling smooth. */
+body.store-home{
+    position:relative;
+    isolation:isolate;
+    background:
+        radial-gradient(circle at 10% 32%,rgba(237,28,36,.07),transparent 25%),
+        radial-gradient(circle at 92% 44%,rgba(184,255,32,.055),transparent 22%),
+        linear-gradient(180deg,#f4f3ef 0%,#ebeae5 100%);
+}
+body.store-home::before{
+    content:"";
+    position:fixed;
+    z-index:0;
+    inset:-28vh -24vw;
+    pointer-events:none;
+    opacity:.94;
+    background:
+        linear-gradient(112deg,transparent 0 38%,rgba(237,28,36,.16) 39% 40.2%,transparent 41.2% 55%,rgba(184,255,32,.11) 56% 56.7%,transparent 57.5% 100%),
+        repeating-linear-gradient(112deg,transparent 0 94px,rgba(8,9,11,.04) 95px 98px,transparent 99px 190px);
+    transform:translate3d(-7%,0,0);
+    animation:storeAmbientRun 14s linear infinite;
+    will-change:transform;
+}
+body.store-home::after{
+    content:"";
+    position:fixed;
+    z-index:0;
+    top:8%;
+    right:-18vw;
+    width:68vw;
+    height:68vw;
+    pointer-events:none;
+    opacity:.3;
+    background:
+        radial-gradient(circle,rgba(237,28,36,.28) 0 5%,rgba(237,28,36,.08) 24%,transparent 58%),
+        conic-gradient(from 45deg,rgba(8,9,11,.08) 25%,transparent 0 50%,rgba(8,9,11,.08) 0 75%,transparent 0) 0 0/42px 42px;
+    transform:translate3d(8%,0,0) rotate(-8deg);
+    animation:raceGlowOrbit 12s ease-in-out infinite alternate;
+    will-change:transform;
+}
+body.store-home>section,
+body.store-home>main,
+body.store-home>footer{
+    position:relative;
+    z-index:1;
+}
+body.store-home>.header{z-index:50}
+.store-home .cinematic-hero::before{
+    inset:-24%;
+    opacity:.92;
+    background:
+        repeating-linear-gradient(115deg,transparent 0 62px,rgba(255,255,255,.055) 63px 65px),
+        linear-gradient(100deg,transparent 0 48%,rgba(237,28,36,.25) 57%,transparent 67%),
+        linear-gradient(100deg,transparent 0 62%,rgba(184,255,32,.13) 68%,transparent 73%);
+    transform:translate3d(-10%,0,0);
+    animation:heroSpeedLines 9s linear infinite;
+    will-change:transform;
+}
+.store-home #cars.container::before{
+    inset:-100px;
+    opacity:.48;
+    animation:pitGridDrift 13s linear infinite;
+    will-change:transform;
+}
+.store-home #cars.container::after{
+    right:0;
+    left:0;
+    height:clamp(5rem,12vw,11rem);
+    padding-right:max(24px,calc((100vw - 1320px)/2));
+    color:transparent;
+    text-align:right;
+    background:radial-gradient(
+        circle 145px at var(--pit-cursor-x,85%) calc(var(--pit-cursor-y,-500px) - 34px),
+        rgba(255,255,255,.9) 0,
+        rgba(255,248,225,.76) 19%,
+        rgba(231,197,126,.58) 42%,
+        rgba(178,139,72,.24) 64%,
+        rgba(255,255,255,.05) 100%
+    );
+    background-clip:text;
+    -webkit-background-clip:text;
+    text-shadow:none;
+    transition:none;
+}
+@keyframes storeAmbientRun{
+    to{transform:translate3d(9%,0,0)}
+}
+@keyframes heroSpeedLines{
+    to{transform:translate3d(10%,0,0)}
+}
+@keyframes pitGridDrift{
+    to{transform:translate3d(72px,72px,0)}
+}
+@keyframes raceGlowOrbit{
+    to{transform:translate3d(-14%,8%,0) rotate(9deg) scale(1.08)}
+}
+@media(max-width:850px){
+    body.store-home::before{opacity:.66;animation-duration:20s}
+    body.store-home::after{opacity:.18;animation-duration:18s}
+    .store-home .cinematic-hero::before{opacity:.66;animation-duration:14s}
+}
+@media(prefers-reduced-motion:reduce){
+    body.store-home::before,
+    body.store-home::after,
+    .store-home .cinematic-hero::before,
+    .store-home #cars.container::before{
+        animation:none!important;
+        transform:none!important;
+        will-change:auto;
+    }
+}

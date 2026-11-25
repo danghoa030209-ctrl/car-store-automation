@@ -1,0 +1,4 @@
+# Mã ngân hàng theo danh sách VietQR, ví dụ: VCB, BIDV, MB, ACB...
+bank.code=MB
+bank.account.number=0941191311
+bank.account.name=DANG KHOA

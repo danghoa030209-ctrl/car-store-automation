@@ -1,0 +1,3 @@
+# Sao chép thành gemini.properties và điền API key từ Google AI Studio.
+gemini.api.key=YOUR_GEMINI_API_KEY
+gemini.model=auto

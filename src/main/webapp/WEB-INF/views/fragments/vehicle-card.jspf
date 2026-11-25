@@ -1,0 +1,45 @@
+<%@ page pageEncoding="UTF-8" %>
+<article class="car-card showroom-card ${car.vehicleGroup=='TWO_WHEEL'?'two-wheel-card':'four-wheel-card'}">
+    <div class="car-image">
+        <span>${car.brandName}</span>
+        <c:choose>
+            <c:when test="${not empty car.imageUrl}"><div class="image-backdrop" style="background-image:url('${car.imageUrl}')"></div><img src="${car.imageUrl}" alt="${car.brandName} ${car.modelName}" onerror="this.style.display='none';this.nextElementSibling.classList.add('show')"><div class="image-fallback"><c:choose><c:when test="${car.vehicleGroup=='TWO_WHEEL'}">&#127949;</c:when><c:otherwise>&#128664;</c:otherwise></c:choose></div></c:when>
+            <c:otherwise><div class="image-fallback show"><c:choose><c:when test="${car.vehicleGroup=='TWO_WHEEL'}">&#127949;</c:when><c:otherwise>&#128664;</c:otherwise></c:choose></div></c:otherwise>
+        </c:choose>
+        <c:if test="${car.limited}"><b class="limited-badge">LIMITED</b></c:if>
+        <b class="vehicle-category-badge">${car.vehicleCategoryLabel}</b>
+        <small><c:choose><c:when test="${car.conditionType=='USED'}">XE &#272;&#195; QUA S&#7916; D&#7908;NG</c:when><c:otherwise>XE M&#7898;I</c:otherwise></c:choose></small>
+    </div>
+    <div class="car-info">
+        <p>${car.brandName}</p>
+        <h3>${car.modelName}</h3>
+        <div class="specs">
+            <span>${car.vehicleCategoryLabel}</span>
+            <span>&#272;&#7901;i ${car.modelYear}</span>
+            <span>${car.color}</span>
+            <c:if test="${car.conditionType=='USED'}"><span><fmt:formatNumber value="${car.mileageKm}" pattern="#,##0"/> km</span></c:if>
+        </div>
+        <strong class="price"><span><fmt:formatNumber value="${car.price}" pattern="#,##0"/></span><small>VN&#272;</small></strong>
+        <div class="discovery-actions">
+            <a class="card-detail" href="${pageContext.request.contextPath}/car?id=${car.id}">Xem chi ti&#7871;t</a>
+            <a class="card-test-drive" href="${pageContext.request.contextPath}/test-drive?vehicleId=${car.id}">&#272;&#7863;t l&#7883;ch l&aacute;i th&#7917;</a>
+            <form method="post" action="${pageContext.request.contextPath}/cart">
+                <input type="hidden" name="action" value="add"><input type="hidden" name="vehicleId" value="${car.id}"><input type="hidden" name="quantity" value="1">
+                <button>Th&ecirc;m gi&#7887;</button>
+            </form>
+            <form method="post" action="${pageContext.request.contextPath}/compare">
+                <input type="hidden" name="vehicleId" value="${car.id}"><input type="hidden" name="back" value="/home#cars">
+                <button>So s&aacute;nh</button>
+            </form>
+            <c:choose>
+                <c:when test="${not empty sessionScope.customerUser}">
+                    <form class="favorite-form" method="post" action="${pageContext.request.contextPath}/favorites/toggle">
+                        <input type="hidden" name="vehicleId" value="${car.id}"><input type="hidden" name="back" value="/home#cars">
+                        <button title="Y&ecirc;u th&iacute;ch">&#9825; Y&ecirc;u th&iacute;ch</button>
+                    </form>
+                </c:when>
+                <c:otherwise><a class="card-login-favorite" href="${pageContext.request.contextPath}/login">&#9825; Y&ecirc;u th&iacute;ch</a></c:otherwise>
+            </c:choose>
+        </div>
+    </div>
+</article>

@@ -1,0 +1,398 @@
+/* Showroom split cards — vehicle proportions are always preserved */
+.vehicle-family-nav{
+    display:grid;
+    grid-template-columns:.75fr 1fr 1fr;
+    gap:10px;
+    margin:0 0 22px;
+}
+.vehicle-family-nav a{
+    position:relative;
+    display:grid;
+    gap:4px;
+    min-height:108px;
+    padding:21px 23px;
+    color:#d8dde3;
+    border:1px solid #29313a;
+    border-top:3px solid #343d47;
+    border-radius:8px;
+    background:linear-gradient(135deg,#151a20,#090c10);
+    overflow:hidden;
+    transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.vehicle-family-nav a::after{content:"";position:absolute;right:-32px;bottom:-48px;width:125px;height:125px;border:20px solid rgba(255,255,255,.035);border-radius:50%}
+.vehicle-family-nav a:hover,.vehicle-family-nav a.active{color:#fff;border-color:#b8ff20;transform:translateY(-4px);box-shadow:0 18px 38px rgba(0,0,0,.28)}
+.vehicle-family-nav a.active{border-top-color:#ed1c24;background:linear-gradient(135deg,rgba(237,28,36,.24),#0a0d11 62%)}
+.vehicle-family-nav small{color:#b8ff20;font-size:.5rem;font-weight:950;letter-spacing:.16em}
+.vehicle-family-nav strong{font-size:1.15rem;font-style:italic;text-transform:uppercase}
+.vehicle-family-nav span{color:#89929d;font-size:.62rem}
+.vehicle-family-section{margin-top:52px}
+.vehicle-family-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:15px;padding-bottom:17px;border-bottom:1px solid rgba(255,255,255,.16)}
+.vehicle-family-heading small{color:#b8ff20;font-size:.52rem;font-weight:950;letter-spacing:.18em}
+.vehicle-family-heading h3{margin:5px 0 3px;color:#fff;font-size:clamp(2rem,4vw,3.7rem);font-style:italic;line-height:1;text-transform:uppercase}
+.vehicle-family-heading p{margin:0;color:#929aa4;font-size:.75rem}
+.vehicle-family-heading>strong{min-width:74px;padding:9px 12px;color:#fff;border-left:3px solid #ed1c24;background:#151a20;text-align:center;text-transform:uppercase}
+.two-wheel-section .vehicle-family-heading>strong{color:#111;border-left-color:#111;background:#b8ff20}
+.vehicle-subcategory-links{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+.vehicle-subcategory-links a{padding:8px 13px;color:#cbd1d8;border:1px solid #303842;border-radius:3px;background:#12171d;font-size:.6rem;font-weight:900;text-transform:uppercase}
+.vehicle-subcategory-links a:hover,.vehicle-subcategory-links a.active{color:#111;border-color:#b8ff20;background:#b8ff20}
+.family-empty{grid-column:1/-1}
+#cars .car-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:22px;
+    align-items:stretch;
+}
+#cars .showroom-card{
+    display:grid;
+    grid-template-columns:minmax(205px,.82fr) minmax(0,1.18fr);
+    grid-template-areas:"info visual";
+    min-height:355px;
+    color:#11161d;
+    border:1px solid rgba(255,255,255,.2);
+    border-top:0;
+    border-radius:13px;
+    background:#f5f4ef;
+    box-shadow:0 24px 65px rgba(0,0,0,.35);
+    overflow:hidden;
+    isolation:isolate;
+    content-visibility:auto;
+    contain-intrinsic-size:355px;
+    transition:transform .4s cubic-bezier(.18,.76,.22,1),box-shadow .4s ease,border-color .4s ease;
+}
+#cars .showroom-card::before{
+    content:"";
+    position:absolute;
+    z-index:10;
+    top:0;
+    left:0;
+    width:100%;
+    height:4px;
+    background:linear-gradient(90deg,#ed1c24 0 36%,#b8ff20 36% 47%,transparent 47%);
+}
+#cars .showroom-card::after{display:none!important}
+#cars .showroom-card:hover{
+    border-color:rgba(184,255,32,.7);
+    transform:translateY(-9px);
+    box-shadow:0 38px 85px rgba(0,0,0,.48),0 0 0 1px rgba(184,255,32,.14);
+}
+
+/* Left information panel */
+#cars .showroom-card .car-info{
+    grid-area:info;
+    position:relative;
+    z-index:4;
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    padding:24px 19px 19px;
+    color:#11161d;
+    border:0;
+    border-right:1px solid #deddd8;
+    background:
+        linear-gradient(140deg,rgba(237,28,36,.045),transparent 40%),
+        #f7f6f2;
+}
+#cars .showroom-card .car-info::before{
+    content:"CAR STORE / SELECT";
+    position:static;
+    display:block;
+    margin-bottom:17px;
+    color:#858d96;
+    font-size:.48rem;
+    font-style:normal;
+    font-weight:950;
+    letter-spacing:.16em;
+}
+#cars .showroom-card .car-info::after{
+    content:"AVAILABLE";
+    position:absolute;
+    top:24px;
+    right:18px;
+    color:#9aa1a9;
+    font-size:.45rem;
+    font-weight:950;
+    letter-spacing:.15em;
+}
+#cars .showroom-card .car-info>p{
+    margin:0 0 6px;
+    color:#ed1c24;
+    font-size:.63rem;
+    font-weight:950;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+}
+#cars .showroom-card .car-info h3{
+    min-height:0;
+    max-width:100%;
+    margin:0 0 11px;
+    color:#10151b;
+    font-size:clamp(1.2rem,1.7vw,1.9rem);
+    font-style:normal;
+    line-height:1.04;
+    letter-spacing:-.04em;
+    text-transform:uppercase;
+    overflow-wrap:anywhere;
+    word-break:break-word;
+    text-wrap:balance;
+}
+#cars .showroom-card .specs{
+    display:grid;
+    gap:0;
+    margin:0 0 18px;
+}
+#cars .showroom-card .specs span{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    min-height:26px;
+    padding:0;
+    color:#65707b;
+    border:0;
+    border-bottom:1px solid #deddd8;
+    background:transparent;
+    font-size:.56rem;
+}
+#cars .showroom-card .specs span::before{
+    content:"SPEC";
+    color:#a0a6ad;
+    font-size:.43rem;
+    font-weight:900;
+    letter-spacing:.12em;
+}
+#cars .showroom-card .price{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:flex-end;
+    gap:5px;
+    margin:auto 0 13px;
+    padding:0;
+    color:#11161d;
+    border:0;
+    font-size:clamp(.9rem,1.12vw,1.18rem);
+    font-style:normal;
+    line-height:1;
+    white-space:nowrap;
+    letter-spacing:-.035em;
+}
+#cars .showroom-card .price::before{
+    content:"GIÁ NIÊM YẾT";
+    position:static;
+    color:#969da5;
+    font-size:.45rem;
+    font-style:normal;
+    font-weight:950;
+    letter-spacing:.14em;
+    flex:0 0 100%;
+}
+#cars .showroom-card .price>span{min-width:0;font-size:clamp(.78rem,1vw,1.02rem);line-height:1.08;white-space:normal;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#cars .showroom-card .price>small{padding-bottom:1px;color:#6d7680;font-size:.52em;font-style:normal;letter-spacing:.08em}
+
+/* Right vehicle stage */
+#cars .showroom-card .car-image{
+    grid-area:visual;
+    position:relative;
+    width:100%;
+    height:100%;
+    min-height:355px;
+    border:0;
+    border-radius:0;
+    background:
+        radial-gradient(ellipse at 50% 76%,rgba(237,28,36,.2),transparent 38%),
+        linear-gradient(145deg,#242a32 0%,#090b0e 68%);
+    overflow:hidden;
+}
+#cars .showroom-card .car-image::after{
+    content:"";
+    position:absolute;
+    z-index:2;
+    inset:auto 8% 8% 8%;
+    height:18%;
+    border-radius:50%;
+    background:radial-gradient(ellipse,rgba(0,0,0,.6),transparent 68%);
+    opacity:.7;
+    pointer-events:none;
+}
+#cars .showroom-card .image-backdrop{
+    position:absolute;
+    z-index:1;
+    inset:-25px;
+    display:block;
+    background-position:center;
+    background-size:cover;
+    opacity:.18;
+    filter:brightness(.38) saturate(.8);
+    transform:scale(1.02);
+    pointer-events:none;
+}
+#cars .showroom-card .image-backdrop::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+        linear-gradient(90deg,rgba(7,9,12,.52),transparent 25% 75%,rgba(7,9,12,.48)),
+        linear-gradient(180deg,rgba(7,9,12,.18),transparent 55%,rgba(7,9,12,.68));
+}
+#cars .showroom-card .car-image::before{
+    content:"";
+    position:absolute;
+    z-index:5;
+    inset:-20% -70%;
+    opacity:0;
+    background:linear-gradient(112deg,transparent 43%,rgba(255,255,255,.24) 49%,transparent 55%);
+    transform:translateX(-60%);
+    transition:opacity .16s ease,transform .8s cubic-bezier(.18,.76,.22,1);
+    pointer-events:none;
+}
+#cars .showroom-card .car-image:hover::before{opacity:1;transform:translateX(60%)}
+#cars .showroom-card .car-image img{
+    position:absolute;
+    z-index:3;
+    inset:0;
+    display:block;
+    width:100%;
+    height:100%;
+    padding:17px 12px 25px;
+    object-fit:contain!important;
+    object-position:center center!important;
+    transform:none;
+    filter:none;
+    transition:transform .5s cubic-bezier(.18,.76,.22,1);
+}
+#cars .showroom-card .car-image:hover img{
+    transform:scale(1.018);
+}
+#cars .showroom-card .car-image>span{
+    position:absolute;
+    z-index:7;
+    top:16px;
+    left:14px;
+    padding:7px 10px;
+    color:#fff;
+    border-left:4px solid #b8ff20;
+    background:rgba(7,9,12,.82);
+    backdrop-filter:none;
+    font-size:.55rem;
+    font-style:normal;
+    font-weight:950;
+    letter-spacing:.13em;
+}
+#cars .showroom-card .car-image small{
+    position:absolute;
+    z-index:7;
+    right:12px;
+    bottom:12px;
+    padding:6px 8px;
+    color:#fff;
+    background:#ed1c24;
+    backdrop-filter:none;
+    font-size:.48rem;
+    font-weight:900;
+}
+#cars .showroom-card .limited-badge{
+    z-index:8;
+    top:15px;
+    right:12px;
+    padding:8px 11px;
+}
+#cars .showroom-card .vehicle-category-badge{
+    position:absolute;
+    z-index:8;
+    left:13px;
+    bottom:12px;
+    padding:6px 9px;
+    color:#11161d;
+    border-left:3px solid #ed1c24;
+    background:#b8ff20;
+    font-size:.48rem;
+    font-weight:950;
+    text-transform:uppercase;
+}
+#cars .showroom-card .image-fallback{
+    position:absolute;
+    z-index:3;
+    inset:0;
+    display:none;
+    place-items:center;
+    font-size:4.5rem;
+}
+#cars .showroom-card .image-fallback.show{display:grid}
+
+/* Compact controls stay fully functional */
+#cars .showroom-card .discovery-actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:6px;
+}
+#cars .showroom-card .discovery-actions>a,
+#cars .showroom-card .discovery-actions form{grid-column:auto;min-width:0;margin:0}
+#cars .showroom-card .discovery-actions>a,
+#cars .showroom-card .discovery-actions button{
+    display:grid;
+    place-items:center;
+    width:100%;
+    min-height:33px;
+    padding:6px 5px;
+    color:#232a32;
+    border:1px solid #d2d3d0;
+    border-radius:2px;
+    background:#fff;
+    box-shadow:none;
+    font-size:.49rem;
+    font-weight:950;
+    line-height:1.15;
+    text-transform:uppercase;
+    white-space:normal;
+}
+#cars .showroom-card .discovery-actions .card-detail{
+    color:#fff;
+    border-color:#ed1c24;
+    background:#ed1c24;
+    box-shadow:3px 3px 0 #11161d;
+}
+#cars .showroom-card .discovery-actions .card-test-drive{
+    color:#10151b;
+    border-color:#b8ff20;
+    background:#b8ff20;
+    box-shadow:3px 3px 0 #ed1c24;
+}
+#cars .showroom-card .discovery-actions .card-detail,
+#cars .showroom-card .discovery-actions .card-test-drive{grid-column:auto}
+#cars .showroom-card .discovery-actions .favorite-form,
+#cars .showroom-card .discovery-actions .card-login-favorite{grid-column:1/-1}
+#cars .showroom-card .discovery-actions>a:hover,
+#cars .showroom-card .discovery-actions button:hover{
+    color:#fff;
+    border-color:#11161d;
+    background:#11161d;
+    box-shadow:none;
+    transform:translateY(-2px);
+}
+
+@media(max-width:1050px){
+    #cars .car-grid{grid-template-columns:1fr}
+    #cars .showroom-card{grid-template-columns:minmax(280px,.82fr) minmax(0,1.18fr)}
+    #cars .showroom-card .car-info{padding:29px 24px 23px}
+    #cars .showroom-card .car-info h3{font-size:clamp(1.65rem,3.2vw,2.55rem)}
+    #cars .showroom-card .price{font-size:clamp(1.15rem,2.2vw,1.65rem)}
+    #cars .showroom-card .discovery-actions{grid-template-columns:1fr 1fr}
+    #cars .showroom-card .discovery-actions>a,
+    #cars .showroom-card .discovery-actions form{grid-column:auto}
+    #cars .showroom-card .discovery-actions .favorite-form,
+    #cars .showroom-card .discovery-actions .card-login-favorite{grid-column:1/-1}
+}
+@media(max-width:720px){
+    .vehicle-family-nav{grid-template-columns:1fr}
+    .vehicle-family-nav a{min-height:88px}
+    .vehicle-family-heading{align-items:flex-start}
+    #cars .showroom-card{
+        grid-template-columns:1fr;
+        grid-template-areas:"visual" "info";
+    }
+    #cars .showroom-card .car-image{min-height:340px}
+    #cars .showroom-card .car-info{border-right:0;border-top:1px solid #deddd8}
+}
+@media(max-width:430px){
+    #cars .showroom-card .car-image{min-height:270px}
+    #cars .showroom-card .car-image img{padding:18px 12px 27px}
+    #cars .showroom-card .car-info{padding:25px 18px 20px}
+}

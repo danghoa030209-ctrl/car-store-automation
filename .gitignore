@@ -1,0 +1,9 @@
+/target/
+src/main/resources/facebook.properties
+src/main/resources/gemini.properties
+src/main/resources/db.properties
+src/main/resources/mail.properties
+src/main/resources/payment.properties
+/.settings/
+/.classpath
+/.project

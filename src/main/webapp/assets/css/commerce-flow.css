@@ -1,0 +1,340 @@
+/* Premium pit-stop commerce, payment and booking flows */
+.commerce-body,
+.booking-body,
+.orders-body,
+.schedule-body{
+    min-height:100vh;
+    background:
+        linear-gradient(90deg,rgba(8,9,11,.035) 1px,transparent 1px),
+        #eceeeb;
+    background-size:80px 100%;
+}
+
+.checkout-stage{
+    position:relative;
+    isolation:isolate;
+    min-height:calc(100vh - 82px);
+    display:grid;
+    place-items:center;
+    padding:54px 24px;
+    overflow:hidden;
+    background:
+        linear-gradient(105deg,rgba(3,5,8,.94),rgba(3,5,8,.68) 58%,rgba(3,5,8,.42)),
+        url("../images/pit-stop-hero-v1.png") center/cover fixed no-repeat;
+}
+.checkout-stage::before{
+    content:"";
+    position:absolute;
+    z-index:-1;
+    inset:0;
+    background:
+        linear-gradient(118deg,transparent 0 27%,rgba(237,28,36,.82) 27% 27.55%,transparent 27.55%),
+        repeating-linear-gradient(90deg,#fff 0 20px,#08090b 20px 40px);
+    background-size:auto,100% 8px;
+    background-position:center,bottom;
+    background-repeat:no-repeat;
+    pointer-events:none;
+}
+.checkout-shell{
+    width:min(1180px,100%);
+    display:grid;
+    grid-template-columns:minmax(320px,.85fr) minmax(480px,1.15fr);
+    border:1px solid rgba(255,255,255,.3);
+    background:rgba(8,9,11,.72);
+    box-shadow:0 35px 110px rgba(0,0,0,.55);
+    backdrop-filter:blur(18px);
+    animation:commerceReveal .65s cubic-bezier(.2,.8,.2,1) both;
+}
+.checkout-visual{
+    position:relative;
+    min-height:680px;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    padding:42px;
+    color:#fff;
+    overflow:hidden;
+    background:linear-gradient(155deg,#11151b,#050608);
+}
+.checkout-visual::before{
+    content:"TRACK  /  01";
+    position:absolute;
+    z-index:3;
+    top:28px;
+    left:32px;
+    color:#b8ff20;
+    font-size:.66rem;
+    font-style:italic;
+    font-weight:950;
+    letter-spacing:.2em;
+}
+.checkout-visual::after{
+    content:"";
+    position:absolute;
+    z-index:2;
+    inset:0;
+    background:linear-gradient(180deg,rgba(8,9,11,.05) 30%,rgba(8,9,11,.96) 88%);
+}
+.checkout-visual img{
+    position:absolute;
+    z-index:1;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:.82;
+    transition:transform .8s cubic-bezier(.2,.8,.2,1);
+}
+.checkout-shell:hover .checkout-visual img{transform:scale(1.035)}
+.checkout-visual-copy{position:relative;z-index:3}
+.checkout-visual-copy .eyebrow{color:#b8ff20}
+.checkout-visual h2{
+    max-width:500px;
+    margin:10px 0 14px;
+    font-size:clamp(2.5rem,4vw,4.8rem);
+    font-style:italic;
+    line-height:.94;
+    letter-spacing:-.055em;
+    text-transform:uppercase;
+}
+.checkout-price{display:block;color:#fff;font-size:1.35rem;font-style:italic}
+.checkout-stock{margin-top:8px;color:#c9cdd3;font-size:.78rem}
+.checkout-steps{
+    position:relative;
+    z-index:3;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    margin-top:28px;
+    background:rgba(255,255,255,.18);
+}
+.checkout-steps span{
+    display:grid;
+    gap:4px;
+    padding:11px 8px;
+    background:rgba(8,9,11,.78);
+    font-size:.58rem;
+    font-weight:850;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+}
+.checkout-steps b{color:#b8ff20;font-size:.72rem}
+
+.checkout-card{
+    position:relative;
+    display:grid;
+    align-content:start;
+    gap:17px;
+    padding:42px clamp(30px,4vw,56px);
+    background:rgba(250,250,248,.97);
+}
+.checkout-card::before{
+    content:"ORDER DESK";
+    position:absolute;
+    top:18px;
+    right:24px;
+    color:rgba(8,9,11,.07);
+    font-size:2.1rem;
+    font-style:italic;
+    font-weight:1000;
+}
+.checkout-card h1{margin:0;font-size:clamp(2rem,3vw,3.2rem);font-style:italic;text-transform:uppercase}
+.checkout-card h1::after{content:"";display:block;width:70px;height:4px;margin-top:12px;background:linear-gradient(90deg,#ed1c24 0 75%,#08090b 75%)}
+.checkout-form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.checkout-card label{display:grid;gap:7px;color:#292d33;font-size:.76rem;font-weight:850}
+.checkout-card input,
+.checkout-card select,
+.checkout-card textarea,
+.booking-form input,
+.booking-form textarea{
+    width:100%;
+    padding:13px 14px;
+    border:1px solid #cfd2d4;
+    border-radius:0;
+    color:#08090b;
+    background:#fff;
+}
+.checkout-card textarea,.booking-form textarea{resize:vertical}
+.checkout-card input:focus,
+.checkout-card select:focus,
+.checkout-card textarea:focus,
+.booking-form input:focus,
+.booking-form textarea:focus{
+    outline:0;
+    border-color:#ed1c24;
+    box-shadow:0 0 0 4px rgba(237,28,36,.11);
+}
+.checkout-card .delivery-fields{
+    margin:2px 0;
+    padding:20px;
+    border:0;
+    border-left:4px solid #b8ff20;
+    background:#eef0eb;
+}
+.checkout-card .delivery-fields legend{padding:0;color:#08090b;font-style:italic;text-transform:uppercase}
+.checkout-card .primary,.booking-form .primary{
+    width:100%;
+    min-height:50px;
+    border:0;
+    font-style:italic;
+    font-weight:950;
+    letter-spacing:.04em;
+    box-shadow:8px 8px 0 #08090b;
+}
+.checkout-card .primary:hover,.booking-form .primary:hover{box-shadow:4px 4px 0 #08090b;transform:translate(4px,4px)}
+
+/* Order/payment command center */
+.orders-page,.schedule-page{width:min(1240px,calc(100% - 40px));margin:54px auto 80px}
+.orders-page .section-head,.schedule-page .section-head{
+    position:relative;
+    min-height:210px;
+    align-items:center;
+    padding:36px clamp(28px,5vw,64px);
+    color:#fff;
+    overflow:hidden;
+    background:
+        linear-gradient(100deg,rgba(5,6,8,.96),rgba(5,6,8,.58)),
+        url("../images/showroom-hero-v2.png") center 54%/cover no-repeat;
+    box-shadow:0 22px 55px rgba(8,9,11,.2);
+}
+.schedule-page .section-head{background-image:linear-gradient(100deg,rgba(5,6,8,.96),rgba(5,6,8,.58)),url("../images/pit-stop-hero-v1.png")}
+.orders-page .section-head::after,.schedule-page .section-head::after{
+    content:"";
+    position:absolute;
+    right:0;
+    bottom:0;
+    width:38%;
+    height:5px;
+    background:#b8ff20;
+}
+.orders-page .section-head h2,.schedule-page .section-head h2{margin:5px 0;color:#fff}
+.orders-page .section-head>div>p:last-child,.schedule-page .section-head>div>p:last-child{color:#c3c7cd}
+.orders-page .order-list,.schedule-page .order-list{gap:22px}
+.orders-page .customer-order{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(360px,440px);
+    gap:0;
+    padding:0;
+    border:0;
+    border-top:4px solid #ed1c24;
+    background:#fff;
+    box-shadow:0 20px 55px rgba(8,9,11,.1);
+    overflow:hidden;
+}
+.orders-page .customer-order:hover{transform:translateY(-4px)}
+.orders-page .order-main{position:relative;padding:34px}
+.orders-page .order-main::after{
+    content:"";
+    position:absolute;
+    top:0;
+    right:0;
+    bottom:0;
+    width:1px;
+    background:#dedfdb;
+}
+.orders-page .order-main>small{color:#ed1c24;font-weight:900;letter-spacing:.12em}
+.orders-page .order-main h3{max-width:650px;margin:9px 0;font-size:clamp(1.55rem,3vw,2.6rem);font-style:italic;text-transform:uppercase}
+.orders-page .order-finance{
+    min-width:0;
+    width:100%;
+    align-content:start;
+    justify-items:stretch;
+    gap:11px;
+    padding:30px;
+    background:linear-gradient(145deg,#f6f7f4,#fff);
+}
+.orders-page .order-total{color:#08090b;font-size:1.65rem}
+.orders-page .payment-box{
+    width:100%;
+    min-width:0;
+    padding:0;
+    border:1px solid #d8d9d5;
+    border-top:0;
+    background:#fff;
+}
+.orders-page .payment-box summary{
+    position:relative;
+    padding:15px 44px 15px 17px;
+    color:#fff;
+    background:#08090b;
+    list-style:none;
+    cursor:pointer;
+}
+.orders-page .payment-box summary::-webkit-details-marker{display:none}
+.orders-page .payment-box summary::after{content:"＋";position:absolute;right:17px;font-style:normal}
+.orders-page .payment-box[open] summary::after{content:"−"}
+.orders-page .payment-form{gap:9px;padding:18px}
+.orders-page .payment-form label{margin:4px 0;font-size:.75rem;font-weight:850}
+.orders-page .payment-form input,.orders-page .payment-form select{width:100%;padding:12px;border-radius:0;background:#fff}
+.orders-page .bank-guide{margin:5px 0;padding:15px;background:#f1f3ef}
+.orders-page .qr-payment-panel{grid-template-columns:145px minmax(0,1fr)}
+.orders-page .qr-frame{box-shadow:5px 5px 0 #b8ff20}
+.orders-page .payment-form>.primary{min-height:48px;font-style:italic;font-weight:950}
+.orders-page .delivery-card{max-width:520px;margin-top:22px;padding:17px;border-left-color:#b8ff20;background:#f2f4ef}
+.orders-page .delivery-card time{font-weight:900}
+
+/* Test-drive booking and schedule */
+.booking-body{
+    background:
+        linear-gradient(110deg,rgba(4,6,9,.94),rgba(4,6,9,.72)),
+        url("../images/pit-stop-hero-v1.png") center/cover fixed no-repeat;
+}
+.booking{width:min(1160px,calc(100% - 40px));margin:42px auto 70px}
+.booking>.back{display:inline-flex;margin-bottom:20px;color:#fff}
+.booking-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:0;align-items:stretch;margin:0;box-shadow:0 32px 90px rgba(0,0,0,.45)}
+.booking-grid>section{
+    position:relative;
+    top:auto;
+    min-height:650px;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    padding:42px;
+    color:#fff;
+    overflow:hidden;
+    background:linear-gradient(145deg,#0a0d12,#151a22);
+    box-shadow:none;
+}
+.booking-grid>section::before{content:"TEST DRIVE  /  GRID 02";position:absolute;top:26px;left:30px;color:#b8ff20;font-size:.62rem;font-weight:950;letter-spacing:.18em}
+.booking-grid>section::after{content:"";position:absolute;right:-95px;top:80px;width:250px;height:250px;border:1px solid rgba(184,255,32,.23);border-radius:50%}
+.booking-grid h1{margin:8px 0 15px;font-size:clamp(2.7rem,5vw,5rem);font-style:italic;line-height:.94;text-transform:uppercase}
+.booking-grid>section>p{color:#bfc4cc;line-height:1.65}
+.booking-car-photo{position:absolute;inset:0;z-index:0}
+.booking-car-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,9,11,.12),rgba(8,9,11,.96) 88%)}
+.booking-car-photo img{width:100%;height:100%;object-fit:cover;opacity:.76}
+.booking-copy{position:relative;z-index:2}
+.selected-car{position:relative;z-index:2;margin-top:25px;border-left:4px solid #b8ff20;background:rgba(255,255,255,.09);backdrop-filter:blur(10px)}
+.booking-form{display:grid;align-content:center;gap:16px;padding:42px clamp(28px,4vw,55px);border:0;background:rgba(250,250,248,.97);box-shadow:none}
+.booking-form::before{content:"APPOINTMENT FORM";color:#ed1c24;font-size:.64rem;font-style:italic;font-weight:950;letter-spacing:.18em}
+.booking-form label{font-size:.76rem;font-weight:850}
+.schedule-page .customer-order{
+    border:0;
+    border-left:5px solid #ed1c24;
+    border-radius:0;
+    box-shadow:0 17px 44px rgba(8,9,11,.09);
+}
+.schedule-page .customer-order h3{font-style:italic;text-transform:uppercase}
+
+@keyframes commerceReveal{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:none}}
+@media(max-width:920px){
+    .checkout-shell,.booking-grid{grid-template-columns:1fr}
+    .checkout-visual,.booking-grid>section{min-height:470px}
+    .orders-page .customer-order{grid-template-columns:1fr}
+    .orders-page .order-main::after{display:none}
+}
+@media(max-width:620px){
+    .checkout-stage{padding:20px 12px;background-attachment:scroll}
+    .checkout-visual{min-height:390px;padding:28px}
+    .checkout-card{padding:32px 22px}
+    .checkout-form-row{grid-template-columns:1fr}
+    .checkout-steps{grid-template-columns:1fr}
+    .orders-page,.schedule-page{width:min(100% - 24px,1240px);margin-top:25px}
+    .orders-page .section-head,.schedule-page .section-head{min-height:190px;padding:26px 22px}
+    .orders-page .order-main,.orders-page .order-finance{padding:22px}
+    .orders-page .qr-payment-panel{grid-template-columns:1fr}
+    .orders-page .qr-frame{width:170px;margin:auto}
+    .booking{width:min(100% - 24px,1160px);margin-top:24px}
+    .booking-grid>section{min-height:400px;padding:28px}
+    .booking-form{padding:32px 22px}
+}
+@media(prefers-reduced-motion:reduce){.checkout-shell{animation:none}.checkout-visual img{transition:none}}

@@ -1,0 +1,5 @@
+# Sao chép thành facebook.properties và điền thông tin từ Meta for Developers.
+facebook.app.id=YOUR_FACEBOOK_APP_ID
+facebook.app.secret=YOUR_FACEBOOK_APP_SECRET
+# Phải giống hệt URI đã khai báo trong Valid OAuth Redirect URIs.
+facebook.redirect.uri=http://localhost:8080/car-store/auth/facebook/callback
