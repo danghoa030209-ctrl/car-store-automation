@@ -56,3 +56,5 @@ Không đặt API key trong JavaScript hoặc JSP và không đưa `gemini.prope
 Sau khi điền key, Clean/Publish và khởi động lại Tomcat. Nếu Gemini chưa được cấu hình,
 hết hạn mức hoặc tạm mất kết nối, chatbot tự chuyển sang bộ lọc nội bộ thay vì làm hỏng trang.
 Gemini chỉ bật Google Search cho câu hỏi cần tin tức hoặc thông tin bên ngoài showroom.
+
+Y5: kiểm tra GitHub Actions tự động chạy khi tạo Pull Request.
