@@ -1,0 +1,134 @@
+name: Car Store Tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Chọn bộ kiểm thử
+        type: choice
+        default: ci
+        options:
+          - ci
+          - smoke
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CAR_STORE_DB_URL: jdbc:sqlserver://127.0.0.1:1433;databaseName=CarBusinessDB;encrypt=true;trustServerCertificate=true
+      CAR_STORE_DB_USERNAME: sa
+      # Mật khẩu chỉ dành cho SQL Server thử, được tạo và hủy trong job này.
+      CAR_STORE_DB_PASSWORD: CarStoreCi_Test123!
+      CAR_STORE_URL: http://127.0.0.1:8080/car-store
+      TEST_PROFILE: ${{ inputs.suite || 'ci' }}
+      TOMCAT_VERSION: 10.1.54
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: Y
+          MSSQL_PID: Developer
+          MSSQL_SA_PASSWORD: CarStoreCi_Test123!
+        ports:
+          - 1433:1433
+    steps:
+      - name: Lấy source
+        uses: actions/checkout@v4
+
+      - name: Cài Java 21 và cache Maven
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Khởi tạo database thử
+        env:
+          SQL_CONTAINER: ${{ job.services.sqlserver.id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          sql_ready=false
+          for attempt in {1..45}; do
+            if docker exec -e SQLCMDPASSWORD="$CAR_STORE_DB_PASSWORD" "$SQL_CONTAINER" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -Q 'SELECT 1' >/dev/null 2>&1; then
+              sql_ready=true
+              break
+            fi
+            sleep 2
+          done
+          if [ "$sql_ready" != true ]; then
+            docker logs "$SQL_CONTAINER"
+            exit 1
+          fi
+          for script in 01-create-database.sql 18-add-car-purchase-requests.sql; do
+            docker cp "database/$script" "$SQL_CONTAINER:/tmp/$script"
+            docker exec -e SQLCMDPASSWORD="$CAR_STORE_DB_PASSWORD" "$SQL_CONTAINER" /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -C -b -i "/tmp/$script"
+          done
+
+      - name: Build Car Store
+        run: mvn -B -DskipTests package
+
+      - name: Cài Tomcat và chạy web
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          archive="apache-tomcat-$TOMCAT_VERSION.tar.gz"
+          base="https://archive.apache.org/dist/tomcat/tomcat-10/v$TOMCAT_VERSION/bin"
+          curl --fail --location --retry 3 --output "$archive" "$base/$archive"
+          curl --fail --location --retry 3 --output "$archive.sha512" "$base/$archive.sha512"
+          sha512sum --check "$archive.sha512"
+          tar -xzf "$archive"
+          export CATALINA_HOME="$RUNNER_TEMP/apache-tomcat-$TOMCAT_VERSION"
+          export CATALINA_BASE="$CATALINA_HOME"
+          cp "$GITHUB_WORKSPACE/target/car-store.war" "$CATALINA_HOME/webapps/"
+          echo "CATALINA_HOME=$CATALINA_HOME" >> "$GITHUB_ENV"
+          echo "CATALINA_BASE=$CATALINA_BASE" >> "$GITHUB_ENV"
+          bash "$CATALINA_HOME/bin/startup.sh"
+          for attempt in {1..40}; do
+            if curl --fail --silent --max-time 5 "$CAR_STORE_URL/home" -o "$RUNNER_TEMP/home.html" && grep -q 'car-grid' "$RUNNER_TEMP/home.html"; then
+              exit 0
+            fi
+            sleep 2
+          done
+          cat "$CATALINA_HOME/logs/catalina.out"
+          exit 1
+
+      - name: Chạy JUnit và Selenium
+        run: mvn -B "-P$TEST_PROFILE" test "-Dcarstore.baseUrl=$CAR_STORE_URL" -Dcarstore.headless=true
+
+      - name: Thu log Tomcat
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p target/ci-logs
+          if [ -n "${CATALINA_HOME:-}" ] && [ -d "$CATALINA_HOME/logs" ]; then
+            cp -r "$CATALINA_HOME/logs/." target/ci-logs/
+          fi
+
+      - name: Lưu Extent Report và minh chứng
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: car-store-report-${{ github.run_number }}-${{ github.run_attempt }}
+          retention-days: 14
+          if-no-files-found: warn
+          path: |
+            target/extent-report/
+            target/surefire-reports/
+            target/y4-evidence/
+            target/ci-logs/
+
+      - name: Dừng Tomcat
+        if: always()
+        shell: bash
+        run: |
+          if [ -n "${CATALINA_HOME:-}" ] && [ -f "$CATALINA_HOME/bin/shutdown.sh" ]; then
+            bash "$CATALINA_HOME/bin/shutdown.sh"
+          fi

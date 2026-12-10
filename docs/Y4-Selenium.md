@@ -1,10 +1,10 @@
 # Y4 · Selenium Car Store
 
-CRUD được thực hiện trên giỏ hàng. Bốn kịch bản JUnit điều khiển Chrome qua Selenium WebDriver, sử dụng Page Object và chờ theo trạng thái phần tử.
+CRUD được thực hiện trên giỏ hàng. Tám kịch bản JUnit điều khiển Chrome qua Selenium WebDriver, sử dụng Page Object và chờ theo trạng thái phần tử.
 
-Ngày 25/11/2026, bộ Selenium đã chạy thành công 4/4 kịch bản, không có lỗi, không bỏ qua ca nào. Lần chạy dùng Chrome 158, JDK 21, Tomcat 10.1.54 và database SQL Server thử riêng. Bộ Y3 cũng chạy lại thành công 2/2 test trong bước build. Tomcat thử và database thử đã được dọn sau khi chạy.
+Ngày 25/11/2026, bộ Selenium đã chạy thành công 8/8 kịch bản, không có lỗi, không bỏ qua ca nào. Lần chạy dùng Chrome 158, JDK 21, Tomcat 10.1.54 và database SQL Server thử riêng. Bộ Y3 cũng chạy lại thành công 2/2 test trong bước build. Tomcat thử và database thử đã được dọn sau khi chạy.
 
-Báo cáo Y4 nằm ở [CarStoreUiTest.txt](../target/surefire-reports/vn.carstore.ui.CarStoreUiTest.txt), báo cáo XML nằm cùng thư mục. Tám ảnh màn hình được lưu trong [y4-evidence](../target/y4-evidence). Selenium 4.38 có cảnh báo thiếu CDP cho Chrome 158 trong Console; bốn kịch bản dùng WebDriver tiêu chuẩn đều chạy đạt.
+Báo cáo Y4 nằm ở [CarStoreUiTest.txt](../target/surefire-reports/vn.carstore.ui.CarStoreUiTest.txt), báo cáo XML nằm cùng thư mục. Mười sáu ảnh màn hình được lưu trong [y4-evidence](../target/y4-evidence). Selenium 4.38 có cảnh báo thiếu CDP cho Chrome 158 trong Console; tám kịch bản dùng WebDriver tiêu chuẩn đều chạy đạt.
 
 | Kịch bản | Mã Test Case Y2 | Nội dung xác minh |
 |---|---|---|
@@ -12,6 +12,12 @@ Báo cáo Y4 nằm ở [CarStoreUiTest.txt](../target/surefire-reports/vn.carsto
 | loginWithCorrectPassword | AUTH-05 | Đăng nhập đúng, mở hồ sơ và kiểm tra tên khách |
 | rejectIncorrectPassword | AUTH-06 | Mật khẩu sai hiện lỗi, truy cập trang đơn chuyển về đăng nhập |
 | createReadUpdateDeleteCart | CART-01 đến CART-04 | Thêm một xe, tải lại giỏ, sửa số lượng thành 3 và kiểm tra tổng, xóa xe và kiểm tra bộ đếm 0 |
+| rejectShortRegistrationPassword | AUTH-02 | Nhập mật khẩu 7 ký tự, xác minh trình duyệt chặn gửi và không đăng nhập được bằng thông tin vừa thử |
+| rejectMismatchedRegistrationPasswords | AUTH-03 | Xác nhận khác mật khẩu, kiểm tra thông báo từ server và không đăng nhập được bằng tài khoản vừa thử |
+| rejectDuplicateEmail | AUTH-04a | Email trùng với điện thoại mới bị từ chối; tài khoản gốc vẫn đăng nhập đúng bằng mật khẩu cũ |
+| rejectDuplicatePhone | AUTH-04b | Điện thoại trùng với email mới bị từ chối; email mới không đăng nhập được, tài khoản gốc giữ nguyên |
+
+AUTH-04a và AUTH-04b triển khai hai bộ dữ liệu của ca AUTH-04 trong Y2. Ca mật khẩu 7 ký tự kiểm tra ràng buộc HTML minlength của biểu mẫu qua thao tác người dùng. Các ca xác nhận sai và trùng tài khoản gửi biểu mẫu đến server và kiểm tra phản hồi lỗi.
 
 Mỗi kịch bản có trình duyệt và tài khoản mới. Các ca giỏ dùng xe còn ít nhất 3 chiếc và có giá lớn hơn 0. Các thao tác nhập, bấm và đọc kết quả đều đi qua WebDriver.
 

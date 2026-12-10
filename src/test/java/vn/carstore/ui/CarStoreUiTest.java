@@ -48,8 +48,15 @@ class CarStoreUiTest {
     };
 
     @BeforeEach
-    void openBrowser(TestInfo info) {
+    void openBrowser(TestInfo info) throws IOException {
         testName = info.getTestMethod().orElseThrow().getName();
+        Files.createDirectories(evidence);
+        try (var files = Files.list(evidence)) {
+            for (Path file : files.filter(path -> path.getFileName().toString()
+                    .startsWith(testName + "-") && path.toString().endsWith(".png")).toList()) {
+                Files.delete(file);
+            }
+        }
         String suffix = UUID.randomUUID().toString().replace("-", "");
         email = "y4-" + suffix + "@example.test";
         phone = new BigInteger(suffix, 16).toString().substring(0, 10);
@@ -72,6 +79,7 @@ class CarStoreUiTest {
 
     @Test
     @DisplayName("AUTH-01 · Đăng ký tài khoản mới")
+    @Tag("smoke")
     void registerNewCustomer() throws IOException {
         auth.register(fullName, phone, email, password);
         assertTrue(auth.registrationMessage().contains("Đăng ký thành công"));
@@ -81,6 +89,7 @@ class CarStoreUiTest {
 
     @Test
     @DisplayName("AUTH-05 · Đăng nhập đúng và xem hồ sơ")
+    @Tag("smoke")
     void loginWithCorrectPassword() throws IOException {
         auth.register(fullName, phone, email, password);
         auth.login(email, password);
@@ -103,6 +112,7 @@ class CarStoreUiTest {
 
     @Test
     @DisplayName("CART-01..04 · Thêm, xem, sửa và xóa giỏ hàng")
+    @Tag("smoke")
     void createReadUpdateDeleteCart() throws IOException {
         auth.register(fullName, phone, email, password);
         auth.login(email, password);
@@ -133,6 +143,62 @@ class CarStoreUiTest {
         assertEquals("0", cart.counter());
         assertTrue(cart.contents().contains("Giỏ hàng đang trống"));
         screenshot("CART-04-deleted");
+    }
+
+    @Test
+    @DisplayName("AUTH-02 · Từ chối mật khẩu 7 ký tự")
+    void rejectShortRegistrationPassword() throws IOException {
+        auth.submitRegistration(fullName, phone, email, "CarTe77", "CarTe77");
+        assertTrue(driver.getCurrentUrl().endsWith("/register"));
+        assertFalse(auth.passwordValidationMessage().isBlank());
+        screenshot("AUTH-02-password-too-short");
+
+        auth.login(email, "CarTe77");
+        assertTrue(auth.loginError().contains("không đúng"));
+        screenshot("AUTH-02-account-not-created");
+    }
+
+    @Test
+    @DisplayName("AUTH-03 · Từ chối xác nhận mật khẩu khác")
+    void rejectMismatchedRegistrationPasswords() throws IOException {
+        auth.submitRegistration(fullName, phone, email, password, "Different88");
+        assertTrue(auth.registrationError().contains("Thông tin chưa hợp lệ"));
+        screenshot("AUTH-03-password-mismatch");
+
+        auth.login(email, password);
+        assertTrue(auth.loginError().contains("không đúng"));
+        screenshot("AUTH-03-account-not-created");
+    }
+
+    @Test
+    @DisplayName("AUTH-04a · Từ chối email đã có tài khoản")
+    void rejectDuplicateEmail() throws IOException {
+        auth.register(fullName, phone, email, password);
+        auth.submitRegistration("Khách đăng ký trùng", "0" + phone, email,
+                "AnotherPass88", "AnotherPass88");
+        assertTrue(auth.registrationError().contains("đã có tài khoản"));
+        screenshot("AUTH-04a-duplicate-email");
+
+        auth.login(email, password);
+        assertEquals(fullName, auth.profileName());
+        screenshot("AUTH-04a-original-account");
+    }
+
+    @Test
+    @DisplayName("AUTH-04b · Từ chối điện thoại đã có tài khoản")
+    void rejectDuplicatePhone() throws IOException {
+        auth.register(fullName, phone, email, password);
+        String differentEmail = "other-" + email;
+        auth.submitRegistration("Khách đăng ký trùng", phone, differentEmail,
+                "AnotherPass88", "AnotherPass88");
+        assertTrue(auth.registrationError().contains("đã có tài khoản"));
+        screenshot("AUTH-04b-duplicate-phone");
+
+        auth.login(differentEmail, "AnotherPass88");
+        assertTrue(auth.loginError().contains("không đúng"));
+        auth.login(email, password);
+        assertEquals(fullName, auth.profileName());
+        screenshot("AUTH-04b-original-account");
     }
 
     private void screenshot(String step) throws IOException {

@@ -4,7 +4,8 @@ param(
     [string]$MavenCommand = 'mvn.cmd',
     [string]$JavaHome = $env:JAVA_HOME,
     [int]$Port = 18084,
-    [switch]$ShowBrowser
+    [switch]$ShowBrowser,
+    [ValidateSet('y4', 'ci', 'smoke')][string]$TestProfile = 'y4'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -93,7 +94,7 @@ try {
     }
     if (!$ready) { throw "Car Store chưa sẵn sàng. Xem $base/logs/stderr.log" }
     $headless = (!$ShowBrowser).ToString().ToLowerInvariant()
-    & $MavenCommand -B -f "$project/pom.xml" -Py4 test "-Dcarstore.baseUrl=$url" "-Dcarstore.headless=$headless"
+    & $MavenCommand -B -f "$project/pom.xml" "-P$TestProfile" test "-Dcarstore.baseUrl=$url" "-Dcarstore.headless=$headless"
     $testExit = $LASTEXITCODE
     if ($testExit -ne 0) { throw 'Selenium có ca thất bại. Xem target/surefire-reports và target/y4-evidence.' }
 } finally {

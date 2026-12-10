@@ -20,15 +20,30 @@ public class AuthPage {
     }
 
     public void register(String name, String phone, String email, String password) {
+        submitRegistration(name, phone, email, password, password);
+        wait.until(ExpectedConditions.urlContains("/login?registered=1"));
+    }
+
+    public void submitRegistration(String name, String phone, String email, String password,
+                                   String confirmation) {
         driver.get(baseUrl + "/register");
         String form = "form[action$='/register']";
         fill(form, "fullName", name);
         fill(form, "phone", phone);
         fill(form, "email", email);
         fill(form, "password", password);
-        fill(form, "confirmPassword", password);
+        fill(form, "confirmPassword", confirmation);
         wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector(form + " button"))).click();
-        wait.until(ExpectedConditions.urlContains("/login?registered=1"));
+    }
+
+    public String registrationError() {
+        return wait.until(ExpectedConditions.visibilityOfElementLocated(
+                By.cssSelector(".register-form .store-alert.error"))).getText();
+    }
+
+    public String passwordValidationMessage() {
+        return driver.findElement(By.cssSelector(".register-form [name='password']"))
+                .getDomProperty("validationMessage");
     }
 
     public void login(String email, String password) {

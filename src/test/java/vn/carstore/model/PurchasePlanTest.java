@@ -1,6 +1,7 @@
 package vn.carstore.model;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Tag;
 
 import java.math.BigDecimal;
 import java.sql.SQLException;
@@ -9,6 +10,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+@Tag("smoke")
 class PurchasePlanTest {
 
     private static final BigDecimal TOTAL = new BigDecimal("100000000");
